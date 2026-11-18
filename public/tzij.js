@@ -1,8 +1,8 @@
 /* Tzij · relieve real (Copernicus DEM GLO-30): defs, lente del hero, perfil de elevación */
 (function(){
-  const D=window.TZIJ_D; if(!D) return;
+  const D=window.TZIJ_D; // si falta relief-data.js, solo se omiten los dibujos de relieve
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const L=D.lines.map(s=>({m:s[0]==='1',d:s.slice(1)}));
+  const L=D?D.lines.map(s=>({m:s[0]==='1',d:s.slice(1)})):[];
   const grp=(id,f)=>`<g id="${id}">`+L.map((l,i)=>f(i)?`<path d="${l.d}" stroke-width="${l.m?2:1.2}" vector-effect="non-scaling-stroke"/>`:'').join('')+'</g>';
   const sp=document.getElementById('defs');
   sp.innerHTML='<defs>'+grp('R',()=>1)+grp('R0',i=>i%3===0)+grp('R1',i=>i%3===1)+grp('R2',i=>i%3===2)+'</defs>';
@@ -31,7 +31,7 @@
 
   /* perfil de elevación */
   const host=document.getElementById('aProf');
-  if(host){
+  if(host&&D){
     const PTS=D.ridge.slice(1).split(' L').map(p=>p.split(' ').map(Number));
     const py=x=>{for(let i=1;i<PTS.length;i++){const[a,b]=PTS[i-1],[c,d]=PTS[i];if(x>=a&&x<=c)return c===a?b:b+(d-b)*(x-a)/(c-a)}return PTS[PTS.length-1][1]};
     const bottom=296,XS=[14,360,720,1080];
@@ -109,7 +109,7 @@
     const sm=document.createElement('canvas'),s=sm.getContext('2d');
     el.style.position='relative';el.style.display='inline-block';el.style.minWidth=w+'px';
     const keep=el.style.color;el.style.color='transparent';el.appendChild(cv);
-    const seq=[2,3,5,8,12,16,12,8,5,3,2,1];let k=0,sw=false;
+    const seq=[2,3,5,8,12,16,12,8,5,3,2,1];let k=0;
     function frame(){
       const b=seq[k];
       o.clearRect(0,0,w,h);o.fillText(k<6?old:next,0,h/2+1);
@@ -126,7 +126,7 @@
     if(busy||document.hidden) return;
     busy=true;i=(i+1)%L.length;const next=L[i];let n=els.length;
     const fin=()=>{if(--n===0)busy=false};
-    els.forEach(e=>RM?(e.textContent=next,fin()):pix(e,next,fin));
+    els.forEach(e=>pix(e,next,fin));
   }
-  setInterval(step,3400);
+  if(!RM) setInterval(step,3400); // con movimiento reducido se queda el primer idioma
 })();

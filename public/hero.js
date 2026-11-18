@@ -1,7 +1,7 @@
 (function(){
-  var h=document.getElementById('hero'),pct=document.getElementById('pct');
+  var h=document.getElementById('hero');
   if(!h)return;
-  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,boost=0,hold=false,cur=-1,raf=0;
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,cur=-1,raf=0;
   function set(p){p=Math.max(0,Math.min(1,p));if(Math.abs(p-cur)<.001)return;cur=p;h.style.setProperty('--p',p.toFixed(3));paint(p);}
   /* el mismo efecto de grano del fondo pasa de verde a amarillo: sus propios destellos crecen y luego el fondo los alcanza */
   var EMAX=.75,st=h.querySelector('.hero__stage'),o=null,Y={bg:'#e2aa33',surface:'#d39a2a',ink:'#0d1a17',accent:'#1d5c41'};
@@ -16,7 +16,7 @@
     var P={};for(var k in Y)P[k]=mix(o.pal[k],Y[k],e);a.setPalette(P)}
   [400,1200,2500].forEach(function(t){setTimeout(function(){paint(Math.max(cur,0))},t)});
   function sp(){var r=h.getBoundingClientRect(),t=r.height-innerHeight;return t>0?-r.top/t:0}
-  function tick(){var p=Math.max(sp(),boost);if(hold)boost=Math.min(1,boost+.012);else if(boost>sp())boost=Math.max(sp(),boost-.02);set(p);raf=(hold||boost>sp()+.001)?requestAnimationFrame(tick):0}
+  function tick(){raf=0;set(sp())}
   function go(){if(!raf)raf=requestAnimationFrame(tick)}
   if(RM){set(0);return}
   addEventListener('scroll',go,{passive:true});addEventListener('resize',go);
