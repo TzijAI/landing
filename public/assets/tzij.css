@@ -80,6 +80,11 @@
   /* hero inmersivo: escena a sangre, traducción ligada al scroll o a la barra espaciadora */
   main > .hero.hero--immersive { padding: 0; min-height: 0; height: 200vh; background: var(--bg); }
   main > .hero.hero--immersive > .hero__stage { height: 100vh; }
+  /* hasta que el efecto de grano se monta (data-fx-mounted), el hero queda verde oscuro con un destello amarillo, y no el fondo claro que la librería pinta por defecto */
+  main > .hero.hero--immersive > .hero__stage[data-fx]:not([data-fx-mounted]) {
+    background-color: var(--bg);
+    background-image: radial-gradient(60% 55% at 22% 72%, color-mix(in srgb, #e2aa33 30%, transparent), transparent 70%);
+  }
   .hero__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; isolation: isolate; }
   .hero__stage::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 88%, transparent) 0%, color-mix(in srgb, var(--bg) 40%, transparent) 55%, transparent 100%); }
   .hero__wrap { position: relative; z-index: 2; height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap, 24px); align-items: end; padding-top: 96px; padding-bottom: 56px; }
