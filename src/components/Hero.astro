@@ -1,0 +1,34 @@
+---
+import { es } from '../i18n/es';
+import map from '../i18n/map.json';
+import Arrow from './Arrow.astro';
+const h = es.hero;
+---
+<section class="hero hero--immersive" id="hero" aria-labelledby="hero-h" style="--h:2">
+  <div class="hero__stage" data-fx="grain-gradient" data-fx-kind="dark" data-fx-seed="21">
+    <div class="hero__yfall" aria-hidden="true"></div>
+    <div class="wrap hero__wrap">
+      <p class="hero__word" aria-hidden="true" translate="no">Tzij</p>
+      <div class="hero__text">
+        <h1 id="hero-h" set:html={h.title} />
+        <p class="hero__lead">{h.lead}</p>
+      </div>
+      <div class="hero__start">
+        <div class="btn-row">
+          <a class="btn btn--primary" href={es.mailHref}>{h.cta}<Arrow /></a>
+          <a class="btn btn--secondary" href="#metodo">{h.secondary}</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero__map">
+      <div class="mapbox">
+        <svg class="mapline" viewBox="0 0 894 503" role="img" aria-label={h.mapAlt}>
+          {map.map((m) => <path pathLength="1" stroke-width={m.w} d={m.d} />)}
+        </svg>
+        <div class="map__title"><h2>{h.mapTitle}</h2><p>{h.mapSub}</p></div>
+        <ul class="map__langs">{h.langs.map((l) => <li>{l}</li>)}</ul>
+        <div class="map__key"><p class="k k--coast">{h.keyCoast}</p><p class="k">{h.keyContours}</p><p class="map__credit">{h.credit}</p></div>
+      </div>
+    </div>
+  </div>
+</section>

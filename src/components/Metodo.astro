@@ -1,0 +1,29 @@
+---
+import { es } from '../i18n/es';
+const m = es.metodo, w = m.win;
+---
+<section class="section" id="metodo" aria-labelledby="metodo-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="metodo-h" set:html={m.title} />
+    </div>
+    <div class="grid grid--top fill">
+      <ol class="steps span-7">
+        {m.steps.map((s) => <li><span class="n" aria-hidden="true">{s.n}</span><div><h3>{s.h}</h3><p>{s.p}</p></div></li>)}
+      </ol>
+      <div class="split-frame span-5 start-8">
+        <div class="win win--consent" role="img" aria-label={w.alt}>
+          <div class="win__head"><span class="win__title">{w.title}</span><span class="win__chip"><span data-lang>{w.firstLang}</span></span></div>
+          <div class="win__body">
+            <p class="win__label">{w.label}</p>
+            <ul class="sw-list">
+              {w.uses.map((u) => <li><span>{u.text}</span><i class={u.on ? 'sw on' : 'sw'}></i></li>)}
+            </ul>
+            <p class="win__note"><span class="dotm" aria-hidden="true"></span>{w.note}</p>
+            <p class="win__small">{w.small}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

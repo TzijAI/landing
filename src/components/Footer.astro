@@ -1,0 +1,32 @@
+---
+import { es } from '../i18n/es';
+import Logo from './Logo.astro';
+import Arrow from './Arrow.astro';
+const f = es.footer;
+---
+<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">{f.title}</h2>
+        <p>{f.lead}</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href={es.mailHref}>{f.cta}<Arrow /></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <Logo />
+          <p class="footer__lede">{f.lede}</p>
+        </div>
+        {f.cols.map((c, i) => (
+          <div class={`span-2 ${i === 0 ? 'start-7 ' : ''}footer__col`}><h4>{c.h}</h4><ul>{c.links.map((l) => <li><a href={l.href}>{l.text}</a></li>)}</ul></div>
+        ))}
+      </div>
+      <div class="footer__legal">
+        <span>{f.copy}</span>
+        <span class="credits">{f.credits}</span>
+      </div>
+    </div>
+  </div>
+</footer>

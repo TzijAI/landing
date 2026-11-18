@@ -1,0 +1,15 @@
+---
+import { es } from '../i18n/es';
+const r = es.ruta;
+---
+<section class="section" id="ruta" aria-labelledby="ruta-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="ruta-h">{r.title}</h2>
+    </div>
+    <div class="panel dg-wide"><div class="dg" data-diagram data-ground="dark"><script is:inline type="application/json" set:html={JSON.stringify(r.diagram)} /></div></div>
+    <ol class="etapas grid" id="aStages">
+      {r.stages.map((s) => <li class="span-3"><h3>{s.h}{s.now && <Fragment> <span class="now">{r.now}</span></Fragment>}</h3><p>{s.p}</p></li>)}
+    </ol>
+  </div>
+</section>

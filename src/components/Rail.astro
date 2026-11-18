@@ -1,0 +1,10 @@
+---
+import { es } from '../i18n/es';
+---
+<nav class="rail" id="rail" aria-label={es.rail.label}>
+  <ol>
+    {es.rail.items.map((it, i) => (
+      <li><a href={`#${it.id}`} data-s={it.id}><span class="rail__n">{String(i + 1).padStart(2, '0')}</span><span class="rail__t">{it.text}</span></a></li>
+    ))}
+  </ol>
+</nav>

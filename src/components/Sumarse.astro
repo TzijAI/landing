@@ -1,0 +1,19 @@
+---
+import { es } from '../i18n/es';
+const s = es.sumarse;
+---
+<section class="section" id="sumarse" aria-labelledby="sumarse-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="sumarse-h" set:html={s.title} />
+    </div>
+    <div class="pgrid">
+      {s.cards.map((c) => (
+        <article class={`pcard pcard--${c.k}`} data-lit>
+          <svg class="rl" viewBox={c.viewBox} preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#R" /></svg>
+          <span class="pcard__tag">{c.tag}</span><h3>{c.h}</h3><p>{c.p}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
