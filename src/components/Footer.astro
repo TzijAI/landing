@@ -20,7 +20,7 @@ const f = es.footer;
           <p class="footer__lede">{f.lede}</p>
         </div>
         {f.cols.map((c, i) => (
-          <div class={`span-2 ${i === 0 ? 'start-7 ' : ''}footer__col`}><h4>{c.h}</h4><ul>{c.links.map((l) => <li><a href={l.href}>{l.text}</a></li>)}</ul></div>
+          <div class={`span-2 ${i === 0 ? 'start-7 ' : ''}footer__col`}><h3>{c.h}</h3><ul>{c.links.map((l) => <li><a href={l.href}>{l.text}</a></li>)}</ul></div>
         ))}
       </div>
       <div class="footer__legal">

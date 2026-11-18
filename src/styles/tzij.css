@@ -45,7 +45,7 @@
   .steps li:last-child { border-bottom: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
   .steps li::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
   .steps li:hover::after { transform: scaleX(1); }
-  .steps .n { font-family: var(--font-display); font-weight: 300; font-variation-settings: "opsz" 144; font-size: clamp(56px, 6.4vw, 96px); line-height: .8; letter-spacing: -.03em; color: color-mix(in srgb, var(--ink) 26%, transparent); transition: color .3s; }
+  .steps .n { font-family: var(--font-display); font-weight: 300; font-variation-settings: "opsz" 144; font-size: clamp(56px, 6.4vw, 96px); line-height: .8; letter-spacing: -.03em; color: color-mix(in srgb, var(--ink) 40%, transparent); transition: color .3s; }
   .steps li:hover .n { color: var(--accent); }
   .steps h3 { margin: 0 0 var(--s-2); font-size: var(--t-card); font-weight: 500; }
   .steps p { margin: 0; max-width: 46ch; }
