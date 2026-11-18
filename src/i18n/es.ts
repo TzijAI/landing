@@ -50,7 +50,7 @@ export const es = {
   },
   objetivo: {
     label: 'El objetivo',
-    text: 'Los modelos de IA se crean lejos, sin casi información de los idiomas mayas, en <strong>Tzij</strong> trabajamos en comunidad, para acercar el poder de decisión al pueblo, a las organizaciones y las comunidades.',
+    text: 'Los modelos de IA se crean lejos, sin casi información de los idiomas mayas, en <strong translate="no">Tzij</strong> trabajamos en comunidad, para acercar el poder de decisión al pueblo, a las organizaciones y las comunidades.',
   },
   metodo: {
     title: 'Método en tres pasos. <span class="muted">Primero recolectamos, después construimos y al final devolvemos.</span>',
@@ -99,7 +99,7 @@ export const es = {
     ],
   },
   sumarse: {
-    title: 'Quién puede sumarse. <span class="muted">Tzij se construye en comunidad.</span>',
+    title: 'Quién puede sumarse. <span class="muted"><span translate="no">Tzij</span> se construye en comunidad.</span>',
     cards: [
       { k: 'a', viewBox: '20 60 300 200', tag: 'Decidir', h: 'Comunidades y organizaciones', p: 'Decidirán qué datos se utilizan y hacia dónde se dirige el desarrollo, para solucionar problemas reales.' },
       { k: 'b', viewBox: '300 150 280 220', tag: 'Validar', h: 'Hablantes, lingüistas y docentes', p: 'Su conocimiento hace que los datos sean correctos y que los modelos sirvan de verdad.' },
