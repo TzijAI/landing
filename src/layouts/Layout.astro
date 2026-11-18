@@ -1,5 +1,6 @@
 ---
 import { es } from '../i18n/es';
+import { lines } from '../data/relief';
 const { title = es.title, description = es.description } = Astro.props;
 ---
 <!doctype html>
@@ -24,20 +25,24 @@ const { title = es.title, description = es.description } = Astro.props;
 <link rel="stylesheet" href="/assets/moments/word-highlight/moment.css">
 <!-- Debe ir después de los demás: layout.css reinicia --ly-scale -->
 <link rel="stylesheet" href="/assets/tzij.css">
-<script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<script is:inline>document.documentElement.classList.add('mo-js')</script>
 <link rel="modulepreload" href="/assets/moments/moments.js">
 <link rel="modulepreload" href="/assets/moments/lib.js">
 <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js">
 </head>
 <body>
-<svg id="defs" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
+<svg id="defs" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <g id="R">
+      {lines.map((l) => <path d={l.slice(1)} stroke-width={l[0] === '1' ? 2 : 1.2} vector-effect="non-scaling-stroke" />)}
+    </g>
+  </defs>
+</svg>
 <slot />
-<script is:inline src="/relief-data.js"></script>
-<script is:inline src="/tzij.js"></script>
 <script is:inline type="module" src="/assets/system.js"></script>
 <script is:inline type="module" src="/assets/motion/motion.js"></script>
 <script is:inline type="module" src="/assets/layout/layout.js"></script>
 <script is:inline type="module" src="/assets/diagrams/mount.js"></script>
-<script is:inline src="/hero.js"></script>
+<script>import '../scripts/main';</script>
 </body>
 </html>
