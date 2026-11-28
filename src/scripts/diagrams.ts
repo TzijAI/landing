@@ -6,7 +6,7 @@ export function initDiagrams(): void {
   const load = () => {
     const script = document.createElement('script');
     script.type = 'module';
-    script.src = '/assets/diagrams/mount.js';
+    script.src = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/assets/diagrams/mount.js`;
     document.head.append(script);
   };
 
