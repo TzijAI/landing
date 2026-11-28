@@ -118,8 +118,8 @@ export const es = {
       { h: 'Contacto', links: [{ href: `mailto:${mail}`, text: 'Correo' }] },
     ],
     copy: '© 2026 Tzij',
-    // Crédito del relieve y del mapa: se mantiene tal cual (ver PLAN.md, pendientes).
+    // Texto de atribución que piden las licencias de Copernicus y de Terrain Tiles (Tilezen).
     credits:
-      'Relieve: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Mapa del hero: Terrain Tiles (Mapzen, AWS Open Data), con datos de SRTM, GMTED2010 y ETOPO1.',
+      'Relieve: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Mapa del hero: Terrain Tiles (AWS Open Data). SRTM y GMTED2010 cortesía del U.S. Geological Survey; ETOPO1 de la NOAA; México: INEGI, Relieve continental, 2016.',
   },
 };
